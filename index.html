@@ -1265,7 +1265,7 @@ function prepareVoice() {
   }
 }
 // 각 외침의 조합: [조각, 재생 속도, 다음 조각까지 간격(초)]. 음수 간격은 겹쳐서 재생한다.
-const ACCEL_SYLLABLE_GAP = -0.045; // '악' 끝의 잔향에 '셀' 첫소리를 붙인다.
+const ACCEL_SYLLABLE_GAP = -0.095; // '악'의 끝소리와 '셀' 첫소리를 겹친다.
 const VOICE_SEQ = {
   brain: [['brain', 1.0, 0]],
   accel: [['ack', 1.05, ACCEL_SYLLABLE_GAP], ['sell', 1.0, 0]],
@@ -1289,7 +1289,7 @@ for (const k of ['brain', 'accel', 'brainaccel']) {
   const a = new Audio();
   a.preload = 'auto';
   a.addEventListener('canplaythrough', () => { voiceClips[k] = a; }, { once: true });
-  a.src = `voice/${k}.mp3`;
+  a.src = `voice/${k}.mp3?v=accel-95ms`;
 }
 // (3) MP3를 재생할 수 없으면 브라우저 TTS
 const VOICE_LINES = { brain: ['Brain...', 0.7], accel: ['Axel!', 1.0], brainaccel: ['Brain! Axel!', 1.3] };
