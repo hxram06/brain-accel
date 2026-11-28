@@ -1232,7 +1232,7 @@ function pickVoice() {
 }
 if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 // (1) 음성 파일의 앞뒤 무음을 잘라내고(바로 터지게) 증폭 + 리미터로 재생한다. HTTP(S)에서만 가능.
-const VOICE_VER = 'accel-v2';   // 음성 파일을 바꾸면 이 값도 바꿔서 브라우저 캐시를 무효화
+const VOICE_VER = 'accel-v3';   // 음성 파일을 바꾸면 이 값도 바꿔서 브라우저 캐시를 무효화
 const VOICE_PARTS = ['brain', 'accel', 'brainaccel'];
 const voiceRaw = {}, voiceBuf = {};
 for (const k of VOICE_PARTS) {
