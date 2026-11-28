@@ -40,6 +40,7 @@ const NITRO_TIME = 3.0;           // 니트로 지속 시간(초)
 const ACC = 36, DEC = 70, VMIN = 4;
 const A_LAT = 300;                // 코너 한계 속도 = sqrt(A_LAT × 반지름)
 const BOGI_MIN = 13;              // <보기> 벽을 뚫는 최소 속도
+const BOGI_HIT_LIMIT = 3;         // 같은 <보기> 벽에 이만큼 부딪히면 돌파
 const AUTO_V = 45;                // 단 넘어갈 때 자동 주행 속도
 const RACE_SPEED_REF = 18;    // 이 평균 속도로 달리면 12:20에 딱 끝나도록 제한 시간 산정
 
@@ -1292,7 +1293,7 @@ const fx = { pS: [], pR: [], floats: [], stamps: [], shake: 0, punch: 0, flashA:
 let accelBlend = 0;
 
 function newG() {
-  for (const p of PAGES) for (const g of p.gates) { g.smashed = false; g.smashT = 0; }
+  for (const p of PAGES) for (const g of p.gates) { g.smashed = false; g.smashT = 0; g.bogiHits = 0; }
   G = {
     medT: 0, breathR: 0, breathT: 0, guide: 0, inhale: true, sync: false, syncTime: 0, medScore: 0,
     shoutT: 0, shoutDone: false, shoutRes: '', shoutCol: '#fff', level: 1,
@@ -1493,7 +1494,7 @@ function updateRace(dt) {
   // 관문
   for (const g of pg.gates) {
     if (g.smashed || g.s > G.s || g.s < prevS - 0.01) continue;
-    if (g.bogi && G.v < BOGI_MIN && G.nitroOn <= 0) {
+    if (g.bogi && G.v < BOGI_MIN && G.nitroOn <= 0 && ++g.bogiHits < BOGI_HIT_LIMIT) {
       G.s = g.s - 0.7; G.seg = path.at(G.s).i; G.v = 0; G.stall = 0.3;
       fx.shake = Math.max(fx.shake, 14); sfx.bounce(); say('bounce', 2); G.lastBounceT = T; G.clean = 0;
       const sp = project(MAIN_VP, toWorld(g.x, g.y, 0.5));
